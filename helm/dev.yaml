@@ -49,52 +49,60 @@ configMaps:
             server_name _;
             root /usr/share/nginx/html;
             index index.html;
+            resolver __RESOLVER__ valid=10s ipv6=off;
 
             location /api/catalogue/ {
                 rewrite ^/api/catalogue/(.*)$ /$1 break;
-                proxy_pass http://catalogue:8002;
+                set $catalogue_upstream catalogue;
+                proxy_pass http://$catalogue_upstream:8002;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
             }
 
             location /api/user/ {
                 rewrite ^/api/user/(.*)$ /$1 break;
-                proxy_pass http://user:8001;
+                set $user_upstream user;
+                proxy_pass http://$user_upstream:8001;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
             }
 
             location /api/cart/ {
                 rewrite ^/api/(.*)$ /$1 break;
-                proxy_pass http://cart:8003;
+                set $cart_upstream cart;
+                proxy_pass http://$cart_upstream:8003;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
             }
 
             location /api/shipping/ {
                 rewrite ^/api/(.*)$ /$1 break;
-                proxy_pass http://shipping:8004;
+                set $shipping_upstream shipping;
+                proxy_pass http://$shipping_upstream:8004;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
             }
 
             location /api/payment/ {
                 rewrite ^/api/(.*)$ /$1 break;
-                proxy_pass http://payment:8005;
+                set $payment_upstream payment;
+                proxy_pass http://$payment_upstream:8005;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
             }
 
             location /api/ratings {
                 rewrite ^/api/(.*)$ /$1 break;
-                proxy_pass http://ratings:8006;
+                set $ratings_upstream ratings;
+                proxy_pass http://$ratings_upstream:8006;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
             }
 
             location /api/orders/ {
                 rewrite ^/api/(.*)$ /$1 break;
-                proxy_pass http://orders:8007;
+                set $orders_upstream orders;
+                proxy_pass http://$orders_upstream:8007;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
             }
