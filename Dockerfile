@@ -7,9 +7,6 @@ RUN npm run build
 
 FROM nginx:1.25-alpine
 RUN rm /etc/nginx/conf.d/default.conf
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY docker-entrypoint.sh /docker-entrypoint.sh
+COPY nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /app/out /usr/share/nginx/html
-RUN chmod +x /docker-entrypoint.sh
 EXPOSE 80
-CMD ["/docker-entrypoint.sh"]
